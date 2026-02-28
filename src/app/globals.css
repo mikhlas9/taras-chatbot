@@ -3,6 +3,18 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Claymorphism palette */
+  --clay-bg: #f5f0eb;
+  --clay-surface: #faf8f5;
+  --clay-surface-hover: #f0ebe6;
+  --clay-border: rgba(148, 136, 122, 0.25);
+  --clay-shadow: 6px 6px 12px rgba(160, 150, 140, 0.15), -4px -4px 10px rgba(255, 252, 248, 0.8);
+  --clay-shadow-sm: 3px 3px 8px rgba(160, 150, 140, 0.12), -2px -2px 6px rgba(255, 252, 248, 0.7);
+  --clay-inset: inset 2px 2px 4px rgba(160, 150, 140, 0.08);
+  --clay-accent: #10b981;
+  --clay-accent-soft: #d1fae5;
+  --clay-text: #44403c;
+  --clay-text-muted: #78716c;
 }
 
 @theme inline {
@@ -23,4 +35,39 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.chat-bubble-me {
+  position: relative;
+  border-radius: 18px 18px 4px 18px;
+}
+.chat-bubble-me::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: 6px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left-color: var(--clay-accent);
+  border-top-color: var(--clay-accent);
+  border-radius: 0 0 0 4px;
+}
+.chat-bubble-other {
+  position: relative;
+  border-radius: 18px;
+}
+
+/* Clay surface utilities */
+.clay-surface {
+  background: var(--clay-surface);
+  border: 1px solid var(--clay-border);
+  border-radius: 1rem;
+  box-shadow: 3px 3px 8px rgba(160, 150, 140, 0.12), -2px -2px 6px rgba(255, 252, 248, 0.7);
+}
+.clay-surface-inset {
+  background: var(--clay-surface);
+  border: 1px solid var(--clay-border);
+  border-radius: 1rem;
+  box-shadow: inset 2px 2px 4px rgba(160, 150, 140, 0.08);
 }
